@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>淘宝网 - 淘！我喜欢</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif; background: #f5f5f5; color: #333; font-size: 14px; }
+  a { text-decoration: none; color: #333; }
+  a:hover { color: #ff5000; }
+  ul, li { list-style: none; }
+  .container { width: 1200px; margin: 0 auto; }
+
+  /* ===== 顶部条 ===== */
+  .top-bar { background: #f5f5f5; border-bottom: 1px solid #e5e5e5; font-size: 12px; color: #666; height: 35px; line-height: 35px; }
+  .top-bar .container { display: flex; justify-content: space-between; }
+  .top-bar a { color: #666; margin: 0 8px; font-size: 12px; }
+  .top-bar a:hover { color: #ff5000; }
+  .top-bar .top-right a { border-right: 1px solid #ccc; padding-right: 8px; margin-right: 4px; }
+  .top-bar .top-right a:last-child { border-right: none; }
+
+  /* ===== 头部搜索区 ===== */
+  .header { background: #fff; padding: 15px 0 0; }
+  .header .container { display: flex; align-items: flex-start; }
+  .logo { width: 190px; height: 65px; display: flex; align-items: center; justify-content: center; margin-right: 40px; margin-top: 5px; }
+  .logo-text { font-size: 36px; font-weight: bold; color: #ff5000; letter-spacing: 2px; text-shadow: 1px 1px 2px rgba(255,80,0,.15); }
+  .logo-text span { color: #ff9000; }
+
+  .search-box { flex: 1; max-width: 640px; }
+  .search-tabs { display: flex; margin-bottom: -1px; }
+  .search-tabs span { padding: 4px 14px; font-size: 13px; color: #ff5000; cursor: pointer; border: 1px solid #ff5000; border-bottom: none; border-radius: 4px 4px 0 0; background: #fff; position: relative; z-index: 1; }
+  .search-tabs span:last-child { color: #666; border-color: #ddd; margin-left: 10px; }
+  .search-input-wrap { display: flex; border: 3px solid #ff5000; border-radius: 0 20px 20px 0; height: 42px; overflow: visible; }
+  .search-input-wrap input { flex: 1; border: none; outline: none; padding: 0 12px; font-size: 14px; }
+  .search-btn { width: 80px; background: #ff5000; color: #fff; border: none; font-size: 16px; cursor: pointer; border-radius: 0 20px 20px 0; letter-spacing: 2px; }
+  .search-btn:hover { background: #ff6533; }
+  .hot-words { margin-top: 8px; font-size: 12px; color: #999; }
+  .hot-words a { margin-right: 12px; color: #666; font-size: 12px; }
+  .hot-words a:first-child { color: #ff5000; }
+
+  .header-cart { margin-left: 40px; margin-top: 8px; width: 130px; height: 42px; border: 2px solid #ff5000; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #ff5000; font-size: 14px; cursor: pointer; position: relative; }
+  .header-cart .cart-icon { margin-right: 5px; font-size: 18px; }
+  .header-cart:hover { background: #ffeee8; }
+
+  /* ===== 导航 + 分类 ===== */
+  .main-nav { background: #fff; border-bottom: 2px solid #ff5000; }
+  .main-nav .container { display: flex; align-items: stretch; }
+  .category-title { width: 200px; background: #ff5000; color: #fff; text-align: center; line-height: 38px; font-size: 16px; font-weight: bold; letter-spacing: 1px; }
+  .nav-links { display: flex; align-items: center; padding: 0 10px; }
+  .nav-links a { padding: 0 18px; font-size: 14px; font-weight: bold; color: #333; line-height: 38px; }
+  .nav-links a:hover { color: #ff5000; }
+  .nav-links a:first-child { color: #ff5000; }
+
+  /* ===== Banner + 侧边分类 ===== */
+  .banner-section { display: flex; margin-top: 10px; }
+  .side-category { width: 200px; background: rgba(0,0,0,.6); border-radius: 0 0 8px 8px; position: relative; z-index: 2; padding: 8px 0; }
+  .side-category li { padding: 7px 15px; color: #fff; font-size: 13px; cursor: pointer; transition: background .15s; display: flex; align-items: center; }
+  .side-category li:hover { background: rgba(255,80,0,.85); }
+  .side-category li .cat-icon { margin-right: 8px; font-size: 14px; }
+  .side-category li a { color: #fff; }
+  .side-category li a:hover { color: #fff; }
+
+  .banner-main { flex: 1; margin-left: 10px; display: flex; gap: 10px; }
+  .banner-slider { width: 790px; height: 380px; border-radius: 12px; overflow: hidden; position: relative; background: linear-gradient(135deg, #ff9a56 0%, #ff5000 100%); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .banner-slider .slider-text { text-align: center; }
+  .banner-slider .slider-text h2 { font-size: 32px; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .banner-slider .slider-text p { font-size: 16px; opacity: .9; }
+  .slider-dots { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+  .slider-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
+  .slider-dots span.active { background: #fff; }
+
+  .banner-side-right { width: 200px; display: flex; flex-direction: column; gap: 10px; }
+  .user-card { height: 140px; background: #fff; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .user-avatar { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, #ff9a56, #ff5000); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; }
+  .user-card p { font-size: 13px; color: #666; margin-bottom: 8px; }
+  .user-card .btns { display: flex; gap: 8px; }
+  .user-card .btns a { padding: 4px 14px; border-radius: 15px; font-size: 12px; }
+  .btn-login { background: #ff5000; color: #fff !important; }
+  .btn-reg { border: 1px solid #ff5000; color: #ff5000 !important; }
+
+  .news-card { flex: 1; background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .news-card h4 { font-size: 13px; margin-bottom: 8px; color: #333; }
+  .news-card p { font-size: 12px; color: #666; line-height: 1.8; }
+
+  /* ===== 图标导航 ===== */
+  .icon-nav { margin-top: 15px; background: #fff; border-radius: 12px; padding: 20px 10px; display: flex; justify-content: space-around; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .icon-nav-item { text-align: center; cursor: pointer; }
+  .icon-nav-item .icon-circle { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 6px; }
+  .icon-nav-item span { font-size: 12px; color: #666; }
+
+  /* ===== 推荐标题 ===== */
+  .section-title { margin: 25px 0 15px; display: flex; align-items: center; justify-content: center; }
+  .section-title h3 { font-size: 22px; color: #333; position: relative; padding: 0 20px; }
+  .section-title h3::before, .section-title h3::after { content: ''; width: 30px; height: 2px; background: #ff5000; position: absolute; top: 50%; }
+  .section-title h3::before { right: 100%; }
+  .section-title h3::after { left: 100%; }
+
+  /* ===== 商品网格 ===== */
+  .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 30px; }
+  .product-card { background: #fff; border-radius: 12px; overflow: hidden; transition: transform .2s, box-shadow .2s; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,.12); }
+  .product-img { width: 100%; height: 220px; object-fit: cover; display: block; background: #f0f0f0; position: relative; }
+  .product-img-placeholder { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #ccc; }
+  .product-info { padding: 10px 12px 14px; }
+  .product-title { font-size: 13px; color: #333; line-height: 1.5; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; margin-bottom: 8px; }
+  .product-title .tag { display: inline-block; background: #ffeee8; color: #ff5000; font-size: 11px; padding: 1px 4px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  .product-price { color: #ff5000; font-size: 20px; font-weight: bold; }
+  .product-price .symbol { font-size: 13px; }
+  .product-sales { float: right; color: #999; font-size: 12px; padding-top: 4px; }
+  .product-shop { margin-top: 6px; font-size: 12px; color: #999; display: flex; align-items: center; justify-content: space-between; }
+  .product-shop .shop-tag { background: #fff0e8; color: #ff5000; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+
+  /* ===== 猜你喜欢瀑布流 ===== */
+  .guess-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 30px; }
+
+  /* ===== 底部 ===== */
+  .footer { background: #fff; border-top: 2px solid #eee; padding: 30px 0 20px; margin-top: 20px; }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px 20px; margin-bottom: 15px; }
+  .footer-links a { color: #666; font-size: 12px; }
+  .footer-info { text-align: center; color: #999; font-size: 12px; line-height: 2; }
+  .footer-info p { margin-bottom: 2px; }
+
+  /* 返回顶部 */
+  .back-top { position: fixed; right: 20px; bottom: 80px; width: 44px; height: 44px; background: #fff; border: 1px solid #ddd; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: #666; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: .2s; }
+  .back-top:hover { color: #ff5000; border-color: #ff5000; }
+
+  /* 价格颜色 */
+  .red { color: #ff5000; }
+</style>
+</head>
+<body>
+
+<!-- 顶部条 -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-left">
+      <a href="#">亲，请登录</a>
+      <a href="#" style="color:#ff5000">免费注册</a>
+    </div>
+    <div class="top-right">
+      <a href="#">我的淘宝</a>
+      <a href="#">☆ 收藏夹</a>
+      <a href="#">商品人气</a>
+      <a href="#">卖家中心</a>
+      <a href="#">联系客服</a>
+      <a href="#">网站导航</a>
+    </div>
+  </div>
+</div>
+
+<!-- 头部 -->
+<div class="header">
+  <div class="container">
+    <div class="logo">
+      <div class="logo-text">淘宝<span>网</span></div>
+    </div>
+    <div class="search-box">
+      <div class="search-tabs">
+        <span>宝贝</span>
+        <span>店铺</span>
+      </div>
+      <div class="search-input-wrap">
+        <input type="text" placeholder="夏季新款连衣裙 2026">
+        <button class="search-btn">搜索</button>
+      </div>
+      <div class="hot-words">
+        <a href="#">618大促</a>
+        <a href="#">防晒衣</a>
+        <a href="#">空调扇</a>
+        <a href="#">冰丝凉席</a>
+        <a href="#">小风扇</a>
+        <a href="#">短袖T恤</a>
+        <a href="#">凉鞋</a>
+      </div>
+    </div>
+    <div class="header-cart">
+      <span class="cart-icon">🛒</span> 购物车
+    </div>
+  </div>
+</div>
+
+<!-- 主导航 -->
+<div class="main-nav">
+  <div class="container">
+    <div class="category-title">☰ 主题市场</div>
+    <div class="nav-links">
+      <a href="#">天猫</a>
+      <a href="#">聚划算</a>
+      <a href="#">天猫超市</a>
+      <a href="#">淘宝直播</a>
+      <a href="#">飞猪旅行</a>
+      <a href="#">司法拍卖</a>
+    </div>
+  </div>
+</div>
+
+<!-- Banner 区 -->
+<div class="container">
+  <div class="banner-section">
+    <ul class="side-category">
+      <li><span class="cat-icon">👚</span><a href="#">女装 / 男装 / 内衣</a></li>
+      <li><span class="cat-icon">👟</span><a href="#">鞋靴 / 箱包 / 配件</a></li>
+      <li><span class="cat-icon">👶</span><a href="#">母婴 / 童装 / 玩具</a></li>
+      <li><span class="cat-icon">💄</span><a href="#">美妆 / 洗护 / 保健</a></li>
+      <li><span class="cat-icon">📱</span><a href="#">手机 / 数码 / 电脑</a></li>
+      <li><span class="cat-icon">🏠</span><a href="#">家电 / 家装 / 家具</a></li>
+      <li><span class="cat-icon">🍎</span><a href="#">食品 / 生鲜 / 零食</a></li>
+      <li><span class="cat-icon">⚽</span><a href="#">运动 / 户外 / 健身</a></li>
+      <li><span class="cat-icon">📚</span><a href="#">图书 / 文具 / 乐器</a></li>
+      <li><span class="cat-icon">🚗</span><a href="#">汽车 / 用品 / 服务</a></li>
+      <li><span class="cat-icon">🐱</span><a href="#">宠物 / 绿植 / 花鸟</a></li>
+      <li><span class="cat-icon">💎</span><a href="#">珠宝 / 眼镜 / 手表</a></li>
+    </ul>
+    <div class="banner-main">
+      <div class="banner-slider">
+        <div class="slider-text">
+          <h2>🔥 618年中大促</h2>
+          <p>满300减50 · 跨店满减 · 爆款直降</p>
+        </div>
+        <div class="slider-dots">
+          <span class="active"></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="banner-side-right">
+        <div class="user-card">
+          <div class="user-avatar">👤</div>
+          <p>Hi，欢迎来到淘宝！</p>
+          <div class="btns">
+            <a href="#" class="btn-login">登录</a>
+            <a href="#" class="btn-reg">注册</a>
+            <a href="#" class="btn-reg">开店</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <h4>📢 淘宝头条</h4>
+          <p>• 618预售今晚8点开启<br>• 夏季清凉好物合集<br>• 国货品牌特卖专场</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图标导航 -->
+  <div class="icon-nav">
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#fff0e8;">⚡</div><span>限时秒杀</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#e8f0ff;">🎯</div><span>百亿补贴</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#f0ffe8;">🌿</div><span>淘宝买菜</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#ffe8f0;">👑</div><span>天猫国际</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#fff8e8;">🎮</div><span>游戏充值</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#e8fff0;">💊</div><span>阿里健康</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#f5e8ff;">✈️</div><span>飞猪旅行</span></div>
+    <div class="icon-nav-item"><div class="icon-circle" style="background:#ffe8e8;">🔧</div><span>二手闲置</span></div>
+  </div>
+
+  <!-- 商品推荐 -->
+  <div class="section-title"><h3>—— 热卖推荐 ——</h3></div>
+  <div class="product-grid" id="productGrid"></div>
+
+  <!-- 猜你喜欢 -->
+  <div class="section-title"><h3>—— 猜你喜欢 ——</h3></div>
+  <div class="guess-grid" id="guessGrid"></div>
+</div>
+
+<!-- 底部 -->
+<div class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="#">关于淘宝</a>
+      <a href="#">合作伙伴</a>
+      <a href="#">营销中心</a>
+      <a href="#">廉正举报</a>
+      <a href="#">联系客服</a>
+      <a href="#">开放平台</a>
+      <a href="#">诚征英才</a>
+      <a href="#">联系我们</a>
+      <a href="#">网站地图</a>
+      <a href="#">隐私政策</a>
+    </div>
+    <div class="footer-info">
+      <p>© 2026 Taobao.com 版权所有（本页面仅作为静态示例，非真实网站）</p>
+      <p>本页面为仿淘宝风格静态示例页面，仅供学习交流使用</p>
+    </div>
+  </div>
+</div>
+
+<!-- 返回顶部 -->
+<div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</div>
+
+<script>
+// 商品数据模拟
+const products = [
+  { title: "2026夏季新款法式碎花连衣裙女修身显瘦气质中长款裙子", tag: "天猫", price: "129.00", sales: "2.3万+付款", shop: "梦衣阁旗舰店", color: "#ffecd2", emoji: "👗" },
+  { title: "小米15 Ultra 骁龙8至尊版 徕卡影像 5G手机", tag: "天猫", price: "5999.00", sales: "1.8万+付款", shop: "小米官方旗舰店", color: "#d4e8ff", emoji: "📱" },
+  { title: "夏季冰丝凉席三件套可水洗折叠空调软席子1.8m床", tag: "天猫", price: "89.00", sales: "5.6万+付款", shop: "优居家居旗舰店", color: "#d4f5e2", emoji: "🛏️" },
+  { title: "SK-II神仙水230ml护肤精华露补水保湿化妆品", tag: "天猫", price: "1199.00", sales: "8900+付款", shop: "SK-II官方旗舰店", color: "#ffd4d4", emoji: "💄" },
+  { title: "迷你小风扇便携式USB充电手持小型学生宿舍桌面静音", tag: "热销", price: "19.90", sales: "10万+付款", shop: "清风数码专营", color: "#e8d4ff", emoji: "🌀" },
+  { title: "耐克Air Max 2026男子夏季透气网面跑步运动鞋", tag: "天猫", price: "899.00", sales: "6700+付款", shop: "Nike官方旗舰店", color: "#d4fff0", emoji: "👟" },
+  { title: "三只松鼠坚果大礼包每日混合坚果零食礼盒装1558g", tag: "天猫", price: "79.90", sales: "8.2万+付款", shop: "三只松鼠旗舰店", color: "#fff0d4", emoji: "🥜" },
+  { title: "苹果iPad Pro 11英寸 M4芯片 平板电脑 2026新款", tag: "天猫", price: "7999.00", sales: "4500+付款", shop: "Apple产品旗舰店", color: "#e0e0e0", emoji: "📲" },
+  { title: "儿童电动牙刷3-6-12岁软毛防水自动牙刷卡通宝宝", tag: "天猫", price: "39.00", sales: "3.1万+付款", shop: "贝护母婴专营", color: "#d4f0ff", emoji: "🪥" },
+  { title: "北欧简约落地灯客厅卧室书房创意轻奢装饰立灯", tag: "热卖", price: "168.00", sales: "4200+付款", shop: "光影生活馆", color: "#f0e8d4", emoji: "💡" },
+];
+
+const guessProducts = [
+  { title: "安踏男子跑步鞋2026夏季透气轻便减震运动鞋", tag: "天猫", price: "259.00", sales: "1.5万+付款", shop: "安踏官方旗舰店", color: "#e8ffd4", emoji: "🏃" },
+  { title: "美的无叶风扇家用静音落地扇智能遥控空气循环扇", tag: "天猫", price: "299.00", sales: "7800+付款", shop: "美的官方旗舰店", color: "#d4d4ff", emoji: "🌬️" },
+  { title: "夏季男士短袖T恤纯棉圆领宽松大码潮流印花半袖", tag: "天猫", price: "49.00", sales: "6.7万+付款", shop: "潮男衣舍", color: "#ffd4ec", emoji: "👕" },
+  { title: "戴森V15 Detect无绳吸尘器智能激光探测家用", tag: "天猫", price: "4690.00", sales: "3200+付款", shop: "戴森官方旗舰店", color: "#d4f5ff", emoji: "🧹" },
+  { title: "蕉下防晒衣女2026新款UPF50+冰丝透气防晒服", tag: "天猫", price: "199.00", sales: "4.3万+付款", shop: "蕉下官方旗舰店", color: "#fff5d4", emoji: "🧥" },
+  { title: "松下吹风机家用大功率负离子护发速干不伤发", tag: "热销", price: "159.00", sales: "2.1万+付款", shop: "松下个护旗舰店", color: "#e8d4f5", emoji: "💨" },
+  { title: "猫人冰丝内裤男士平角裤透气四角短裤4条装", tag: "天猫", price: "39.90", sales: "15万+付款", shop: "猫人官方旗舰店", color: "#d4ffe8", emoji: "🩲" },
+  { title: "联想ThinkPad X1 Carbon 2026款超轻薄商务笔记本", tag: "天猫", price: "12999.00", sales: "1800+付款", shop: "联想官方旗舰店", color: "#d4d4d4", emoji: "💻" },
+  { title: "花西子散粉定妆粉控油持久不脱妆遮瑕蜜粉饼", tag: "天猫", price: "149.00", sales: "9.8万+付款", shop: "花西子旗舰店", color: "#ffe8d4", emoji: "✨" },
+  { title: "九阳豆浆机家用全自动多功能免滤智能预约破壁", tag: "天猫", price: "219.00", sales: "3.4万+付款", shop: "九阳官方旗舰店", color: "#f0d4e8", emoji: "🥛" },
+];
+
+function createProductCard(p) {
+  return `
+    <div class="product-card">
+      <div class="product-img-placeholder" style="background:${p.color};font-size:50px;">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-title"><span class="tag">${p.tag}</span>${p.title}</div>
+        <div class="product-price"><span class="symbol">¥</span>${p.price}<span class="product-sales">${p.sales}</span></div>
+        <div class="product-shop"><span>${p.shop}</span></div>
+      </div>
+    </div>`;
+}
+
+document.getElementById('productGrid').innerHTML = products.map(createProductCard).join('');
+document.getElementById('guessGrid').innerHTML = guessProducts.map(createProductCard).join('');
+</script>
+
+</body>
+</html>
